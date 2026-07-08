@@ -1,0 +1,21 @@
+// This file tells Prisma what our database table looks like.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql" // change to "postgresql" if you use Neon/Supabase instead of TiDB Cloud
+  url      = env("DATABASE_URL")
+}
+
+model Notice {
+  id          Int      @id @default(autoincrement())
+  title       String
+  body        String   @db.Text
+  category    String   // "Exam" | "Event" | "General"
+  priority    String   @default("Normal") // "Normal" | "Urgent"
+  publishDate DateTime
+  image       String?  // optional URL/path to an image
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
